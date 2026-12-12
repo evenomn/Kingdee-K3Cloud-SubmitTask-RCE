@@ -51,7 +51,7 @@ MethodParameters     → ["cmd.exe", "/c ..."]
                      → Process.Start("cmd.exe", "/c ...")  ← 执行
 ```
 
-这是反序列化漏洞的通用公式（同 Java CommonsCollections / ysoserial Json.NET gadget）：**零件都是厂家的，枪是攻击者现场组装的**。金蝶真正该背锅的设计决策只有一个：`GetInstType` 拿不可信类型名做 `Type.GetType` 而不限程序集范围——修掉这一处，整条链断在第一环，后面全部不用动。
+这是反序列化漏洞的通用公式（同 Java CommonsCollections / ysoserial Json.NET gadget：`GetInstType` 拿不可信类型名做 `Type.GetType` 而不限程序集范围——修掉这一处，整条链断在第一环，后面全部不用动。
 
 ---
 
