@@ -2,7 +2,7 @@
 
 > **Kingdee K3Cloud `BackAppService.SubmitTask` Unauthenticated Deserialization RCE**
 >
-> 实测版本：K3Cloud **9.0.553.10**（产品线 "9.1"）｜K3Cloud **6.2.321.9**（另一利用面）
+> 实测版本：K3Cloud **9.0.553.10**（产品线 "9.1"）
 > 漏洞类型：CWE-502（不可信数据反序列化）
 > 认证要求：**无需认证**
 > 利用形态：单请求命令执行 / 请求头传参命令执行 / 单请求命令回显
@@ -46,7 +46,6 @@ K3Cloud 服务框架层暴露的 `Kingdee.BOS.ServiceFacade.ServicesStub.Computi
 
 | 版本 | 类型提示 | 本漏洞利用面 | 备注 |
 |---|---|---|---|
-| 6.2.321.9 | ❌ 不存在 | `format=Binary` → `BinaryFormatterProxy`（无 binder，无需 gadget） | 已实测复现 |
 | **9.0.553.10** | ✅ `___InstClassType__`（三下划线） | **本仓库全部 PoC** | 已实测复现（默认配置） |
 | 其他 9.x 补丁级别 | 键名拼法可能为两下划线 `__InstClassType__` | 同机理 | 按目标实测调整键名 |
 
@@ -147,7 +146,6 @@ response_error:...
 |---|---|---|
 | WAF：XML 标签+引号属性模式 | 拦截含无前缀 XML 标签的 body（响应"参数错误,当前请求已经被拦截规则阻止"） | **全前缀元素名**（`<lc:...>`） |
 | 攻击计数器 | 重复利用形态请求进入长窗口拦截 | 等待 / 重启（iisreset + Guard 服务） |
-| `format=Binary` 路径 | `403 N002` 内容级拦截（6.2 无此拦截） | 无（9.1 已封死） |
 | 请求头元字符 | 含 shell 元字符的头 → gadget 静默失效 | 头保持干净 / powershell -Enc |
 
 ---
